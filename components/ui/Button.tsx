@@ -21,12 +21,11 @@ type ButtonAsButton = BaseProps & {
 type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
 
 const variants = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-  secondary:
-    "border border-border text-foreground hover:border-foreground/40",
+  primary: "neu-raised-primary text-primary-foreground",
+  secondary: "neu-raised-sm text-foreground",
 };
 
 export default function Button(props: ButtonProps) {

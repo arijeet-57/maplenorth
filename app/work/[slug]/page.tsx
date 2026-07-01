@@ -57,7 +57,7 @@ export default async function ProjectPage({
           {project.description}
         </p>
 
-        <dl className="mt-10 grid grid-cols-1 gap-6 border-y border-border/60 py-8 sm:grid-cols-2">
+        <dl className="neu-raised mt-10 grid grid-cols-1 gap-6 rounded-2xl p-8 sm:grid-cols-2">
           <div>
             <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Role
@@ -72,7 +72,7 @@ export default async function ProjectPage({
               {project.tech.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                  className="neu-inset rounded-full px-3 py-1 text-xs text-muted-foreground"
                 >
                   {tech}
                 </span>

@@ -23,7 +23,7 @@ export default function ContactPage() {
           {email && <Button href={email.href}>{email.href.replace("mailto:", "")}</Button>}
         </div>
 
-        <div className="mt-12 border-t border-border/60 pt-8">
+        <div className="neu-raised mt-12 rounded-2xl p-8">
           <span className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
             Elsewhere
           </span>

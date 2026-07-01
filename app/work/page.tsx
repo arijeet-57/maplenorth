@@ -51,10 +51,10 @@ export default async function WorkPage({
               <Link
                 key={filter.label}
                 href={href}
-                className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+                className={`rounded-full px-4 py-2 text-sm transition-colors ${
                   isActive
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                    ? "neu-pressed text-primary"
+                    : "neu-raised-sm text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {filter.label}

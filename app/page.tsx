@@ -17,7 +17,7 @@ export default function Home() {
       <Hero />
       <About />
 
-      <section className="border-b border-border/60 py-24">
+      <section className="py-24">
         <Container>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading eyebrow="Selected work" title="Recent projects" />

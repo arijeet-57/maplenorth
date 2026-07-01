@@ -1,19 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08090a;
-  --background-elevated: #0f1113;
-  --foreground: #f2efe9;
+  --background: #16171a;
+  --background-elevated: #1b1c20;
+  --surface: #1b1c20;
+  --foreground: #eceae4;
   --muted-foreground: #9a9891;
-  --primary: #c8391e;
-  --primary-foreground: #f2efe9;
-  --border: #1e2023;
-  --ring: #c8391e;
+  --primary: #d0462a;
+  --primary-foreground: #f8f3ec;
+  --border: #24262a;
+  --ring: #d0462a;
+  --shadow-light: rgba(255, 255, 255, 0.045);
+  --shadow-dark: rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="light"] {
+  --background: #e7e4de;
+  --background-elevated: #eae7e1;
+  --surface: #eae7e1;
+  --foreground: #26241f;
+  --muted-foreground: #6b675e;
+  --primary: #b23a1f;
+  --primary-foreground: #f8f3ec;
+  --border: #d7d3ca;
+  --ring: #b23a1f;
+  --shadow-light: rgba(255, 255, 255, 0.9);
+  --shadow-dark: rgba(0, 0, 0, 0.18);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-background-elevated: var(--background-elevated);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
@@ -36,6 +54,82 @@ body {
 
 body {
   font-family: var(--font-body), Georgia, serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Skeuomorphic / soft-UI surfaces — a shared light source (top-left) casts a
+   highlight and shadow from the same background hue, so raised elements read
+   as embossed material rather than flat bordered boxes. */
+
+.neu-raised {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 96%, white 4%),
+    color-mix(in srgb, var(--surface) 92%, black 8%)
+  );
+  box-shadow:
+    7px 7px 14px var(--shadow-dark),
+    -7px -7px 14px var(--shadow-light);
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.neu-raised-sm {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 96%, white 4%),
+    color-mix(in srgb, var(--surface) 92%, black 8%)
+  );
+  box-shadow:
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.neu-raised:hover {
+  box-shadow:
+    9px 9px 18px var(--shadow-dark),
+    -9px -9px 18px var(--shadow-light);
+}
+
+.neu-pressed,
+.neu-raised:active,
+.neu-raised-sm:active {
+  box-shadow:
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+  transform: translateY(1px);
+}
+
+.neu-raised-primary {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary) 100%, white 12%),
+    color-mix(in srgb, var(--primary) 100%, black 10%)
+  );
+  box-shadow:
+    7px 7px 14px var(--shadow-dark),
+    -7px -7px 14px var(--shadow-light);
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.neu-raised-primary:hover {
+  box-shadow:
+    9px 9px 18px var(--shadow-dark),
+    -9px -9px 18px var(--shadow-light);
+}
+
+.neu-raised-primary:active {
+  box-shadow:
+    inset 4px 4px 8px rgba(0, 0, 0, 0.35),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.12);
+  transform: translateY(1px);
+}
+
+.neu-inset {
+  background: var(--surface);
+  box-shadow:
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
 }
 
 @media (prefers-reduced-motion: reduce) {

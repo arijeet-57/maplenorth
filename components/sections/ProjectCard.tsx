@@ -9,7 +9,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex flex-col gap-4 rounded-2xl border border-border p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="neu-raised group flex flex-col gap-4 rounded-2xl p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="flex items-center justify-between gap-4">
         <span className="text-xs uppercase tracking-[0.2em] text-primary">
@@ -30,7 +30,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {project.tech.map((tech) => (
           <li
             key={tech}
-            className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+            className="neu-inset rounded-full px-3 py-1 text-xs text-muted-foreground"
           >
             {tech}
           </li>

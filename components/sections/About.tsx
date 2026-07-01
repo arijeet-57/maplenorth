@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button";
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-border/60 py-24">
+    <section id="about" className="py-24">
       <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
         <SectionHeading
           eyebrow="About"

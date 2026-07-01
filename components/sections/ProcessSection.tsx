@@ -30,17 +30,17 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section className="border-b border-border/60 py-24">
+    <section className="py-24">
       <Container>
         <SectionHeading eyebrow="Process" title="How I work" />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <div key={step.number}>
-              <span className="font-display text-3xl text-primary">
+            <div key={step.number} className="neu-raised rounded-2xl p-6">
+              <span className="neu-raised-sm inline-flex h-12 w-12 items-center justify-center rounded-full font-display text-lg text-primary">
                 {step.number}
               </span>
-              <h3 className="mt-3 font-display text-xl font-semibold text-foreground">
+              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

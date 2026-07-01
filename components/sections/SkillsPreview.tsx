@@ -22,13 +22,13 @@ const skillGroups = [
 
 export default function SkillsPreview() {
   return (
-    <section className="border-b border-border/60 py-24">
+    <section className="py-24">
       <Container>
         <SectionHeading eyebrow="Toolkit" title="What I work with" />
 
-        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group) => (
-            <div key={group.label}>
+            <div key={group.label} className="neu-raised rounded-2xl p-6">
               <h3 className="font-display text-xl font-semibold text-foreground">
                 {group.label}
               </h3>

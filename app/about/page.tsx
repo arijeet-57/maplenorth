@@ -10,7 +10,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-border/60 py-24">
+      <section className="py-24">
         <Container className="max-w-3xl">
           <SectionHeading eyebrow="About" title="About me" />
 
