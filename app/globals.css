@@ -5,7 +5,7 @@
   --background-elevated: #1b1c20;
   --surface: #1b1c20;
   --foreground: #eceae4;
-  --muted-foreground: #9a9891;
+  --muted-foreground: #b6b4ac;
   --primary: #d0462a;
   --primary-foreground: #f8f3ec;
   --border: #24262a;
@@ -15,17 +15,17 @@
 }
 
 :root[data-theme="light"] {
-  --background: #e7e4de;
-  --background-elevated: #eae7e1;
-  --surface: #eae7e1;
-  --foreground: #26241f;
-  --muted-foreground: #6b675e;
+  --background: #fbe4d3;
+  --background-elevated: #fdece0;
+  --surface: #fdece0;
+  --foreground: #2b241f;
+  --muted-foreground: #5c5145;
   --primary: #b23a1f;
   --primary-foreground: #f8f3ec;
-  --border: #d7d3ca;
+  --border: #eccdb5;
   --ring: #b23a1f;
   --shadow-light: rgba(255, 255, 255, 0.9);
-  --shadow-dark: rgba(0, 0, 0, 0.18);
+  --shadow-dark: rgba(0, 0, 0, 0.14);
 }
 
 @theme inline {
@@ -50,6 +50,16 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      color-mix(in srgb, #fff 18%, var(--background) 82%) 0%,
+      var(--background) 60%
+    ),
+    var(--background);
 }
 
 body {

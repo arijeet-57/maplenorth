@@ -1,50 +1,20 @@
-import Link from "next/link";
-import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
+import HeroVideoLoop from "@/components/sections/HeroVideoLoop";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <Container className="flex min-h-[85vh] flex-col justify-center gap-8 py-24 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-xl">
+    <section className="relative isolate overflow-hidden">
+      <HeroVideoLoop />
+
+      <div className="relative flex min-h-[92vh] flex-col justify-start px-6 pb-12 pt-36 sm:px-10 lg:px-14">
+        <div className="max-w-3xl">
           <span className="text-xs uppercase tracking-[0.3em] text-primary">
             Creative development
           </span>
-          <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] text-foreground sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] text-foreground sm:text-6xl lg:text-7xl">
             Games, 3D, and software — built with the same care.
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            I&apos;m a developer working across game development, 3D and
-            creative coding, software engineering, and systems work. This is
-            a record of that work — not a highlight reel of one discipline.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button href="/work">View the work</Button>
-            <Button href="/contact" variant="secondary">
-              Get in touch
-            </Button>
-          </div>
         </div>
-
-        <div
-          data-leaf-hero-slot
-          className="neu-raised flex h-64 w-64 shrink-0 items-center justify-center rounded-full lg:h-96 lg:w-96"
-          aria-hidden="true"
-        >
-          <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            Leaf mark
-          </span>
-        </div>
-      </Container>
-
-      <Container className="pb-16">
-        <Link
-          href="#about"
-          className="text-xs uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Scroll to learn more
-        </Link>
-      </Container>
+      </div>
     </section>
   );
 }
