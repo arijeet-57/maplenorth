@@ -10,11 +10,12 @@ export default function SectionHeading({
   return (
     <div className="max-w-2xl">
       {eyebrow && (
-        <span className="text-xs uppercase tracking-[0.3em] text-primary">
+        <span className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-primary">
+          <span className="h-px w-10 bg-primary" aria-hidden="true" />
           {eyebrow}
         </span>
       )}
-      <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
+      <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
         {title}
       </h2>
       {description && (

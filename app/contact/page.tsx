@@ -23,11 +23,11 @@ export default function ContactPage() {
           {email && <Button href={email.href}>{email.href.replace("mailto:", "")}</Button>}
         </div>
 
-        <div className="neu-raised mt-12 rounded-2xl p-8">
+        <div className="mt-12 border-t border-foreground/25 pt-8">
           <span className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
             Elsewhere
           </span>
-          <ul className="mt-4 flex flex-col gap-2">
+          <ul className="mt-4 flex flex-col items-start gap-2">
             {socialLinks
               .filter((link) => !link.href.startsWith("mailto:"))
               .map((link) => (
@@ -36,7 +36,7 @@ export default function ContactPage() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-foreground/80 transition-colors hover:text-foreground"
+                    className="link-underline text-sm text-foreground/80 transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </a>

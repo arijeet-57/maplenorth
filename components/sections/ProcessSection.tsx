@@ -1,5 +1,6 @@
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
+import Reveal from "@/components/ui/Reveal";
 
 const steps = [
   {
@@ -32,21 +33,25 @@ export default function ProcessSection() {
   return (
     <section className="py-24">
       <Container>
-        <SectionHeading eyebrow="Process" title="How I work" />
+        <Reveal>
+          <SectionHeading eyebrow="Process" title="How I work" />
+        </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step) => (
-            <div key={step.number} className="neu-raised rounded-2xl p-6">
-              <span className="neu-raised-sm inline-flex h-12 w-12 items-center justify-center rounded-full font-display text-lg text-primary">
-                {step.number}
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {step.description}
-              </p>
-            </div>
+        <div className="mt-12">
+          {steps.map((step, i) => (
+            <Reveal key={step.number} delay={i * 0.06}>
+              <div className="group grid grid-cols-1 gap-2 border-t border-foreground/25 py-8 transition-colors duration-300 hover:border-primary sm:grid-cols-[8rem_16rem_1fr] sm:gap-8">
+                <span className="font-display text-5xl font-semibold text-foreground/15 transition-colors duration-300 group-hover:text-primary">
+                  {step.number}
+                </span>
+                <h3 className="font-display text-2xl font-semibold text-foreground sm:self-center">
+                  {step.title}
+                </h3>
+                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:self-center">
+                  {step.description}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </Container>

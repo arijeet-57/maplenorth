@@ -57,7 +57,7 @@ export default async function ProjectPage({
           {project.description}
         </p>
 
-        <dl className="neu-raised mt-10 grid grid-cols-1 gap-6 rounded-2xl p-8 sm:grid-cols-2">
+        <dl className="mt-10 grid grid-cols-1 gap-8 border-t border-foreground/25 pt-8 sm:grid-cols-2">
           <div>
             <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Role
@@ -68,15 +68,8 @@ export default async function ProjectPage({
             <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Stack
             </dt>
-            <dd className="mt-2 flex flex-wrap gap-2">
-              {project.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="neu-inset rounded-full px-3 py-1 text-xs text-muted-foreground"
-                >
-                  {tech}
-                </span>
-              ))}
+            <dd className="mt-2 text-sm text-foreground">
+              {project.tech.join(" · ")}
             </dd>
           </div>
         </dl>

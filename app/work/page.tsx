@@ -41,7 +41,7 @@ export default async function WorkPage({
 
         <nav
           aria-label="Filter by discipline"
-          className="mt-10 flex flex-wrap gap-3"
+          className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-b border-border"
         >
           {filters.map((filter) => {
             const isActive = filter.slug === activeDiscipline;
@@ -51,10 +51,10 @@ export default async function WorkPage({
               <Link
                 key={filter.label}
                 href={href}
-                className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                className={`-mb-px border-b-2 pb-3 text-sm transition-colors ${
                   isActive
-                    ? "neu-pressed text-primary"
-                    : "neu-raised-sm text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-primary"
+                    : "border-transparent text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                 }`}
               >
                 {filter.label}

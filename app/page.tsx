@@ -7,6 +7,7 @@ import ContactCta from "@/components/sections/ContactCta";
 import SectionHeading from "@/components/ui/SectionHeading";
 import WorkGrid from "@/components/sections/WorkGrid";
 import Button from "@/components/ui/Button";
+import Reveal from "@/components/ui/Reveal";
 import { projects } from "@/lib/content";
 
 export default function Home() {
@@ -19,16 +20,20 @@ export default function Home() {
 
       <section className="py-24">
         <Container>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading eyebrow="Selected work" title="Recent projects" />
-            <Button href="/work" variant="secondary">
-              View all work
-            </Button>
-          </div>
+          <Reveal>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeading eyebrow="Selected work" title="Recent projects" />
+              <Button href="/work" variant="secondary">
+                View all work
+              </Button>
+            </div>
+          </Reveal>
 
-          <div className="mt-12">
-            <WorkGrid projects={featuredProjects} />
-          </div>
+          <Reveal delay={0.15}>
+            <div className="mt-12">
+              <WorkGrid projects={featuredProjects} />
+            </div>
+          </Reveal>
         </Container>
       </section>
 

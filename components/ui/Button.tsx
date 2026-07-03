@@ -21,12 +21,25 @@ type ButtonAsButton = BaseProps & {
 type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex items-center gap-3 rounded-[2px] px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
 
 const variants = {
-  primary: "neu-raised-primary text-primary-foreground",
-  secondary: "neu-raised-sm text-foreground",
+  primary:
+    "bg-primary text-primary-foreground border border-primary hover:bg-primary-deep hover:border-primary-deep",
+  secondary:
+    "border border-foreground/30 text-foreground hover:border-primary hover:text-primary",
 };
+
+function Arrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+    >
+      &rarr;
+    </span>
+  );
+}
 
 export default function Button(props: ButtonProps) {
   const { children, variant = "primary", className = "" } = props;
@@ -36,6 +49,7 @@ export default function Button(props: ButtonProps) {
     return (
       <Link href={props.href} className={classes}>
         {children}
+        <Arrow />
       </Link>
     );
   }
@@ -47,6 +61,7 @@ export default function Button(props: ButtonProps) {
       className={classes}
     >
       {children}
+      <Arrow />
     </button>
   );
 }

@@ -9,7 +9,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="neu-raised group flex flex-col gap-4 rounded-2xl p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex flex-col gap-4 border-t border-foreground/25 pb-10 pt-6 transition-colors duration-300 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
       <div className="flex items-center justify-between gap-4">
         <span className="text-xs uppercase tracking-[0.2em] text-primary">
@@ -18,24 +18,23 @@ export default function ProjectCard({ project }: { project: Project }) {
         <span className="text-xs text-muted-foreground">{project.year}</span>
       </div>
 
-      <h3 className="font-display text-2xl font-semibold text-foreground group-hover:text-primary">
+      <h3 className="font-display text-3xl font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
         {project.title}
+        <span
+          aria-hidden="true"
+          className="ml-3 inline-block -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+        >
+          &rarr;
+        </span>
       </h3>
 
       <p className="text-sm leading-relaxed text-muted-foreground">
         {project.summary}
       </p>
 
-      <ul className="mt-auto flex flex-wrap gap-2 pt-2">
-        {project.tech.map((tech) => (
-          <li
-            key={tech}
-            className="neu-inset rounded-full px-3 py-1 text-xs text-muted-foreground"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
+      <p className="mt-auto pt-2 text-xs tracking-wide text-muted-foreground">
+        {project.tech.join(" · ")}
+      </p>
     </Link>
   );
 }

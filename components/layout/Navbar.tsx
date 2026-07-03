@@ -1,23 +1,41 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import ThemeToggle from "@/components/ui/ThemeToggle";
+import { usePathname } from "next/navigation";
+import LeafMark from "@/components/ui/LeafMark";
 import { navLinks } from "@/lib/content";
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          : "border-b border-transparent"
+      }`}
+    >
       <nav
         aria-label="Primary"
-        className="flex h-20 w-full items-center justify-between px-6 sm:px-10 lg:px-14"
+        className={`flex w-full items-center justify-between px-6 transition-all duration-300 sm:px-10 lg:px-14 ${
+          scrolled ? "h-16" : "h-20"
+        }`}
       >
         <Link
           href="/"
           className="flex items-center gap-3 font-display text-xl font-semibold tracking-wide text-foreground"
         >
-          <span
-            data-leaf-mark
-            className="neu-raised-sm inline-block h-9 w-9 rounded-full"
-            aria-hidden="true"
-          />
+          <LeafMark className="h-8 w-8 transition-transform duration-500 hover:rotate-[20deg]" />
           maplenorth
         </Link>
 
@@ -26,15 +44,13 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                data-active={pathname.startsWith(link.href)}
+                className="link-underline text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground data-[active=true]:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {link.label}
               </Link>
             </li>
           ))}
-          <li>
-            <ThemeToggle />
-          </li>
         </ul>
       </nav>
     </header>
