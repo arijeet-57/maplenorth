@@ -41,7 +41,7 @@ export default function ProcessSection() {
           {steps.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.06}>
               <div className="group grid grid-cols-1 gap-2 border-t border-foreground/25 py-8 transition-colors duration-300 hover:border-primary sm:grid-cols-[8rem_16rem_1fr] sm:gap-8">
-                <span className="font-display text-5xl font-semibold text-foreground/15 transition-colors duration-300 group-hover:text-primary">
+                <span className="font-display text-3xl font-semibold text-foreground/15 transition-colors duration-300 group-hover:text-primary">
                   {step.number}
                 </span>
                 <h3 className="font-display text-2xl font-semibold text-foreground sm:self-center">

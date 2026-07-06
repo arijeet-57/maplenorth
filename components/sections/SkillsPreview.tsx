@@ -15,10 +15,6 @@ const skillGroups = [
     label: "Software Development",
     items: ["TypeScript", "Next.js", "React", "PostgreSQL", "Node.js"],
   },
-  {
-    label: "Engineering",
-    items: ["CI/CD", "Docker", "Terraform", "Systems design", "Observability"],
-  },
 ];
 
 export default function SkillsPreview() {
@@ -29,7 +25,7 @@ export default function SkillsPreview() {
           <SectionHeading eyebrow="Toolkit" title="What I work with" />
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
             <Reveal key={group.label} delay={i * 0.08}>
               <div className="group border-t border-foreground/25 pt-5 transition-colors duration-300 hover:border-primary">

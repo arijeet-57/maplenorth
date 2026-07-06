@@ -43,14 +43,14 @@ export default function Hero() {
             </span>
           </Reveal>
           <Reveal delay={0.12}>
-            <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] text-foreground sm:text-6xl lg:text-8xl">
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.1] text-foreground sm:text-5xl lg:text-6xl">
               Games, 3D, and software — built with the same care.
             </h1>
           </Reveal>
         </div>
 
         <Reveal delay={0.25}>
-          <div className="flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
               {disciplines.map((d, i) => (
                 <li key={d.slug} className="flex items-center gap-3">

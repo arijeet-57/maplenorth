@@ -16,7 +16,7 @@ export default function ContactPage() {
         <SectionHeading
           eyebrow="Contact"
           title="Let's talk"
-          description="Open to freelance work and full-time roles across game development, 3D, and software engineering. The fastest way to reach me is email."
+          description="Open to freelance work and full-time roles across game development, 3D, and software development. The fastest way to reach me is email."
         />
 
         <div className="mt-10 flex flex-wrap gap-4">

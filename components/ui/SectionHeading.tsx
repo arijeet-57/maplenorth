@@ -15,7 +15,7 @@ export default function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
+      <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
         {title}
       </h2>
       {description && (

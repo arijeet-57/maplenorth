@@ -49,7 +49,7 @@ export default async function ProjectPage({
           <span className="text-xs text-muted-foreground">{project.year}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-5xl font-semibold leading-tight text-foreground">
+        <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
           {project.title}
         </h1>
 

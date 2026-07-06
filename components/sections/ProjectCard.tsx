@@ -18,7 +18,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <span className="text-xs text-muted-foreground">{project.year}</span>
       </div>
 
-      <h3 className="font-display text-3xl font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
+      <h3 className="font-display text-2xl font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
         {project.title}
         <span
           aria-hidden="true"

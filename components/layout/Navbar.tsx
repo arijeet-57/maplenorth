@@ -36,7 +36,7 @@ export default function Navbar() {
           className="flex items-center gap-3 font-display text-xl font-semibold tracking-wide text-foreground"
         >
           <LeafMark className="h-8 w-8 transition-transform duration-500 hover:rotate-[20deg]" />
-          maplenorth
+          MapleNorth
         </Link>
 
         <ul className="flex items-center gap-8">
@@ -45,9 +45,20 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 data-active={pathname.startsWith(link.href)}
-                className="link-underline text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground data-[active=true]:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group relative block px-3 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300 hover:text-foreground data-[active=true]:text-foreground after:absolute after:-bottom-1 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity data-[active=true]:after:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                {link.label}
+                <span className="sr-only">{link.label}</span>
+                <span aria-hidden="true">
+                  {link.label.split("").map((char, i) => (
+                    <span
+                      key={i}
+                      className="inline-block transition-all duration-300 ease-out group-hover:-translate-y-[3px] group-hover:text-primary"
+                      style={{ transitionDelay: `${i * 30}ms` }}
+                    >
+                      {char === " " ? " " : char}
+                    </span>
+                  ))}
+                </span>
               </Link>
             </li>
           ))}

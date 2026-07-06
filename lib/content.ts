@@ -2,10 +2,10 @@
 // stand-in — swap in real work, links, and copy before launch.
 
 export const siteConfig = {
-  name: "maplenorth",
-  tagline: "Creative development across games, 3D, and production systems.",
+  name: "MapleNorth",
+  tagline: "Creative development across games, 3D, and the web.",
   description:
-    "A showcase of work spanning game development, 3D and creative coding, software engineering, and systems work.",
+    "A showcase of work spanning game development, 3D and creative coding, and software development.",
 };
 
 export const navLinks = [
@@ -20,13 +20,12 @@ export const socialLinks = [
   { label: "Email", href: "mailto:hello@maplenorth.dev" },
 ];
 
-export type DisciplineSlug = "game-dev" | "3d" | "development" | "engineering";
+export type DisciplineSlug = "game-dev" | "3d" | "development";
 
 export const disciplines: { slug: DisciplineSlug; label: string }[] = [
   { slug: "game-dev", label: "Game Development" },
   { slug: "3d", label: "3D & Creative Coding" },
   { slug: "development", label: "Software Development" },
-  { slug: "engineering", label: "Engineering" },
 ];
 
 export type Project = {
@@ -113,30 +112,6 @@ export const projects: Project[] = [
     description:
       "Fieldnote syncs opportunistically when a connection is available and otherwise works entirely offline, using a local-first CRDT sync layer so notes never conflict or get lost.",
     tech: ["React", "IndexedDB", "Yjs"],
-    role: "Solo developer",
-  },
-  {
-    slug: "pipeline-watch",
-    title: "Pipeline Watch",
-    discipline: "engineering",
-    year: 2025,
-    summary:
-      "A lightweight CI pipeline health dashboard for small teams without an ops budget.",
-    description:
-      "Pipeline Watch aggregates build status across multiple CI providers into a single dashboard with alerting, built after one too many silent pipeline failures going unnoticed for days.",
-    tech: ["Go", "SQLite", "Docker"],
-    role: "Solo developer",
-  },
-  {
-    slug: "coldstart",
-    title: "Coldstart",
-    discipline: "engineering",
-    year: 2024,
-    summary:
-      "A benchmarking harness for measuring serverless cold-start latency across providers.",
-    description:
-      "Coldstart deploys identical functions across three serverless providers on a schedule and tracks cold-start latency over time, surfacing regressions tied to provider platform changes.",
-    tech: ["Terraform", "Python", "Grafana"],
     role: "Solo developer",
   },
 ];

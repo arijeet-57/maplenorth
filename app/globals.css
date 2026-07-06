@@ -50,7 +50,9 @@ body {
 }
 
 body {
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  /* Boldonse ships a single weight — never let the browser fake bolder ones */
+  font-synthesis-weight: none;
   background:
     radial-gradient(
       ellipse 80% 55% at 50% 0%,

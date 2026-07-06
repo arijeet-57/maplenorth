@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
-import { LEAF_PATH, LEAF_VEINS } from "@/lib/leaf";
 
 const INTERACTIVE_SELECTOR =
   "a, button, [role='button'], [data-cursor='pointer']";
@@ -150,8 +149,8 @@ export default function CustomCursor() {
         </g>
       </motion.svg>
 
-      {/* hover state: gold-ringed circle with the maple leaf inside,
-          centered on the pointer, glowing */}
+      {/* hover state: a translucent gold-ringed circle centered on the
+          pointer, glowing — no leaf */}
       <motion.svg
         width={CIRCLE_SIZE}
         height={CIRCLE_SIZE}
@@ -174,12 +173,6 @@ export default function CustomCursor() {
         }
         transition={spring}
       >
-        <defs>
-          <linearGradient id="cursor-leaf-grad" x1="0" y1="0" x2="0.6" y2="1">
-            <stop offset="0" stopColor="#e05a2b" />
-            <stop offset="1" stopColor="#9c2e12" />
-          </linearGradient>
-        </defs>
         <circle
           cx="50"
           cy="50"
@@ -188,23 +181,6 @@ export default function CustomCursor() {
           stroke={GOLD}
           strokeWidth="3"
         />
-        <g transform="translate(50 50) scale(0.58) translate(-50 -50)">
-          <path
-            d={LEAF_PATH}
-            fill="url(#cursor-leaf-grad)"
-            stroke={GOLD}
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-          />
-          <path
-            d={LEAF_VEINS}
-            stroke="#7e230d"
-            strokeWidth="1.6"
-            opacity="0.5"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </g>
       </motion.svg>
 
       {/* click burst: short rays flicking out from the tip */}

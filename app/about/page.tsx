@@ -18,7 +18,7 @@ export default function AboutPage() {
             <p>
               Placeholder bio — replace with a real first-person paragraph:
               background, how you got into development, and what draws you
-              across game dev, 3D, and software engineering rather than
+              across game dev, 3D, and software development rather than
               picking one lane.
             </p>
             <p>
