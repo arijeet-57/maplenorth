@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const INTERACTIVE_SELECTOR =
   "a, button, [role='button'], [data-cursor='pointer']";
@@ -31,8 +31,11 @@ export default function CustomCursor() {
   const [pressed, setPressed] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
+  /* Position is written straight to the DOM in the pointermove handler —
+     synchronously, off React's and Framer's frame loops — so the cursor
+     never waits on a render or an animation tick. */
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const hasMoved = useRef(false);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -41,9 +44,16 @@ export default function CustomCursor() {
     document.documentElement.classList.add("has-custom-cursor");
 
     function onPointerMove(e: PointerEvent) {
-      x.set(e.clientX - TIP_X);
-      y.set(e.clientY - TIP_Y);
-      setVisible(true);
+      const el = cursorRef.current;
+      if (el) {
+        el.style.transform = `translate3d(${e.clientX - TIP_X}px, ${
+          e.clientY - TIP_Y
+        }px, 0)`;
+      }
+      if (!hasMoved.current) {
+        hasMoved.current = true;
+        setVisible(true);
+      }
     }
     function onMouseOver(e: MouseEvent) {
       const target = e.target as Element | null;
@@ -78,7 +88,7 @@ export default function CustomCursor() {
       document.documentElement.removeEventListener("mouseleave", onLeaveWindow);
       document.documentElement.removeEventListener("mouseenter", onEnterWindow);
     };
-  }, [x, y]);
+  }, []);
 
   if (!enabled) return null;
 
@@ -87,13 +97,20 @@ export default function CustomCursor() {
     : { type: "spring" as const, stiffness: 500, damping: 30 };
 
   return (
-    <motion.div
+    /* Outer div: positioned only via the direct style.transform writes in
+       onPointerMove; will-change keeps it on its own compositor layer.
+       Framer animates opacity on the inner div and never owns the transform. */
+    <div
+      ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[9999]"
-      style={{ x, y }}
-      animate={{ opacity: visible ? 1 : 0 }}
-      transition={{ duration: reducedMotion ? 0 : 0.15 }}
+      className="pointer-events-none fixed left-0 top-0 z-[9999] will-change-transform"
+      style={{ transform: "translate3d(-100px, -100px, 0)" }}
     >
+      <motion.div
+        initial={false}
+        animate={{ opacity: visible ? 1 : 0 }}
+        transition={{ duration: reducedMotion ? 0 : 0.15 }}
+      >
       {/* default state: arrow-leaf hybrid, tip at the pointer */}
       <motion.svg
         width={ARROW_SIZE}
@@ -208,6 +225,7 @@ export default function CustomCursor() {
           />
         </motion.svg>
       )}
-    </motion.div>
+      </motion.div>
+    </div>
   );
 }

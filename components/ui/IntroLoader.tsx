@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { LEAF_POINTS, LEAF_FILL, LEAF_GLOW } from "@/lib/leaf";
+import { LEAF_POINTS, LEAF_PATH, LEAF_FILL, LEAF_GLOW, LEAF_GOLD } from "@/lib/leaf";
 
 /* Intro sequence, one hard page load per visit:
    dark maple hold → surface warms to light maple while a maple leaf
@@ -11,11 +11,8 @@ import { LEAF_POINTS, LEAF_FILL, LEAF_GLOW } from "@/lib/leaf";
    until it swallows the whole viewport → the wordmark condenses in on
    top of the blob and a scroll prompt appears → the first scroll swaps
    the wordmark for a personal intro (photo, name, story) still on the
-   goo → the second scroll peels the goo upward like a symbiote: the
-   sheet retracts
-   slowly while its bottom edge — one continuous membrane — stretches
-   into uneven drips that elongate, thin out and snap back at different
-   moments, revealing the page underneath.
+   goo → the second scroll wipes the sheet away right-to-left,
+   revealing the page underneath.
    Skipped entirely under prefers-reduced-motion. */
 
 const DARK_MAPLE = "#240905";
@@ -74,53 +71,6 @@ const LEAF = sharpPath(LEAF_POINTS);
 const BLOB_A = blobPath(0);
 const BLOB_B = blobPath(2.3);
 const BLOB_C = blobPath(4.1);
-
-/* Goo edge: one path in a 0-100 viewBox, alternating web points (where
-   the membrane clings high) and drip tips (where it sags). Spacing is
-   uneven, tips sit off-center between their webs, each drip has its own
-   width and thins as it stretches. All keyframes are generated with the
-   same command structure so Framer Motion can interpolate the `d`
-   attribute. The stretch happens in two staggered stages — different
-   drips lead each stage — so the membrane lets go unevenly. */
-const WEB_X = [100, 91, 77, 68, 55, 47, 33, 21, 9, 0];
-const TIP_X = [96, 84, 72.5, 61, 51, 40, 27.5, 15, 4.5];
-const TIP_W = [3.5, 5, 2.5, 6, 3, 5.5, 2.8, 4.5, 3];
-
-function gooEdge(webY: number[], tipY: number[]): string {
-  let d = `M 0 0 L 100 0 L 100 ${webY[0]}`;
-  for (let i = 0; i < TIP_X.length; i++) {
-    const x1 = WEB_X[i]!;
-    const w1 = webY[i]!;
-    const xt = TIP_X[i]!;
-    const t = tipY[i]!;
-    const x2 = WEB_X[i + 1]!;
-    const w2 = webY[i + 1]!;
-    // Drips get narrower the further they hang
-    const w = (TIP_W[i]! * Math.max(0.35, 1 - t / 260)).toFixed(1);
-    const c1 = (w1 + (t - w1) * 0.6).toFixed(1);
-    const c2 = (w2 + (t - w2) * 0.6).toFixed(1);
-    d += ` C ${x1 - 2} ${c1}, ${xt + Number(w)} ${t}, ${xt} ${t}`;
-    d += ` C ${xt - Number(w)} ${t}, ${x2 + 2} ${c2}, ${x2} ${w2}`;
-  }
-  return d + " Z";
-}
-
-const EDGE_REST = gooEdge(
-  [5, 8, 4, 9, 5, 7, 3, 8, 5, 6],
-  [13, 9, 15, 10, 14, 8, 16, 11, 12],
-);
-const EDGE_STRETCH_1 = gooEdge(
-  [14, 25, 12, 20, 16, 28, 11, 22, 15, 18],
-  [45, 95, 30, 80, 38, 100, 26, 70, 50],
-);
-const EDGE_STRETCH_2 = gooEdge(
-  [8, 14, 10, 26, 9, 15, 12, 28, 8, 12],
-  [72, 38, 88, 98, 55, 42, 92, 60, 75],
-);
-const EDGE_SNAP = gooEdge(
-  [4, 6, 3, 7, 4, 6, 3, 7, 4, 5],
-  [20, 12, 28, 35, 15, 24, 30, 14, 22],
-);
 
 export default function IntroLoader() {
   const [phase, setPhase] = useState<Phase>("dark");
@@ -189,7 +139,7 @@ export default function IntroLoader() {
 
   useEffect(() => {
     if (phase !== "peel") return;
-    const timer = setTimeout(() => setPhase("done"), 3600);
+    const timer = setTimeout(() => setPhase("done"), 1250);
     return () => clearTimeout(timer);
   }, [phase]);
 
@@ -288,70 +238,89 @@ export default function IntroLoader() {
         </>
       )}
 
-      {/* Goo sheet: seamlessly replaces the spread blob (same color, full
-          cover), then peels upward while its membrane edge — hanging just
-          below the viewport — stretches into drips and snaps back */}
+      {/* Red sheet: seamlessly replaces the spread blob (same color, full
+          cover), then wipes off-screen right-to-left to reveal the page */}
       {covered && (
         <motion.div
-          className="absolute inset-x-0"
-          style={{ top: "-15%", height: "115%" }}
-          initial={{ y: "0%" }}
-          animate={{ y: peeling ? "-135%" : "0%" }}
-          transition={{ duration: 3.4, ease: [0.6, 0, 0.2, 1] }}
-        >
-          <div className="absolute inset-0" style={{ backgroundColor: MAPLE_RED }} />
-          <svg
-            className="absolute left-0 w-full"
-            style={{ top: "calc(100% - 1px)", height: "42vh" }}
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-          >
-            <motion.path
-              fill={MAPLE_RED}
-              initial={{ d: EDGE_REST }}
-              animate={{
-                d: peeling
-                  ? [EDGE_REST, EDGE_STRETCH_1, EDGE_STRETCH_2, EDGE_SNAP]
-                  : EDGE_REST,
-              }}
-              transition={{ duration: 3.4, times: [0, 0.32, 0.66, 1], ease: "easeInOut" }}
-            />
-          </svg>
-        </motion.div>
+          className="absolute inset-0"
+          style={{ backgroundColor: MAPLE_RED }}
+          initial={{ x: "0%" }}
+          animate={{ x: peeling ? "-100%" : "0%" }}
+          transition={{ duration: 1.1, ease: SHUTTER_EASE }}
+        />
       )}
 
-      {/* Wordmark: condenses in on top of the page-filling blob — light on dark */}
+      {/* Wordmark: condenses in on top of the page-filling blob — light on
+          dark, crowned by a small gold leaf and grounded by a drawn gold
+          hairline with a one-line tagline. The column exits as one. */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <motion.h1
-          className="relative px-6 text-center leading-none tracking-tight"
-          style={{
-            fontFamily: "var(--font-display), system-ui, sans-serif",
-            fontSize: "clamp(2.5rem, 9vw, 7rem)",
-            color: LIGHT_MAPLE,
-          }}
+        <motion.div
+          className="flex flex-col items-center gap-6 px-6 text-center"
           animate={{ opacity: aboutOn ? 0 : 1, y: aboutOn ? -16 : 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
         >
-          {LETTERS.map((letter, i) => (
-            <motion.span
-              key={i}
-              className="inline-block"
-              initial={{ opacity: 0, scale: 1.35, y: 10, filter: "blur(14px)" }}
-              animate={
-                spread
-                  ? { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }
-                  : { opacity: 0, scale: 1.35, y: 10, filter: "blur(14px)" }
-              }
-              transition={{
-                duration: 0.6,
-                ease: [0.33, 1, 0.68, 1],
-                delay: 0.55 + i * 0.05,
-              }}
-            >
-              {letter}
-            </motion.span>
-          ))}
-        </motion.h1>
+          <motion.svg
+            width="22"
+            height="22"
+            viewBox="0 0 100 100"
+            initial={{ opacity: 0, scale: 0.4, rotate: -28 }}
+            animate={
+              spread
+                ? { opacity: 1, scale: 1, rotate: 0 }
+                : { opacity: 0, scale: 0.4, rotate: -28 }
+            }
+            transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 0.45 }}
+          >
+            <path d={LEAF_PATH} fill={LEAF_GOLD} />
+          </motion.svg>
+
+          <h1
+            className="relative leading-none tracking-tight"
+            style={{
+              fontFamily: "var(--font-display), system-ui, sans-serif",
+              fontSize: "clamp(2.5rem, 9vw, 7rem)",
+              color: LIGHT_MAPLE,
+            }}
+          >
+            {LETTERS.map((letter, i) => (
+              <motion.span
+                key={i}
+                className="inline-block"
+                initial={{ opacity: 0, scale: 1.35, y: 10, filter: "blur(14px)" }}
+                animate={
+                  spread
+                    ? { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }
+                    : { opacity: 0, scale: 1.35, y: 10, filter: "blur(14px)" }
+                }
+                transition={{
+                  duration: 0.6,
+                  ease: [0.33, 1, 0.68, 1],
+                  delay: 0.55 + i * 0.05,
+                }}
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </h1>
+
+          <motion.div
+            className="h-px w-24"
+            style={{ backgroundColor: LEAF_GOLD, transformOrigin: "center" }}
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={spread ? { scaleX: 1, opacity: 0.9 } : { scaleX: 0, opacity: 0 }}
+            transition={{ duration: 0.7, ease: [0.33, 1, 0.68, 1], delay: 1.2 }}
+          />
+
+          <motion.p
+            className="text-[11px] uppercase tracking-[0.4em]"
+            style={{ color: LIGHT_MAPLE }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={spread ? { opacity: 0.75, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 1.35 }}
+          >
+            Code, craft & a little maple
+          </motion.p>
+        </motion.div>
       </div>
 
       {/* Personal intro: second beat on the goo — a full-bleed photo tinted
@@ -360,7 +329,7 @@ export default function IntroLoader() {
       {aboutOn && (
         <motion.div
           className="pointer-events-none absolute inset-0 overflow-hidden"
-          animate={{ opacity: peeling ? 0 : 1, y: peeling ? -24 : 0 }}
+          animate={{ opacity: peeling ? 0 : 1, x: peeling ? -32 : 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
         >
           <motion.div
@@ -387,6 +356,21 @@ export default function IntroLoader() {
 
           <div className="absolute inset-0 flex items-center">
             <div className="flex max-w-xl flex-col items-start gap-5 px-8 text-left sm:px-16 lg:px-24">
+              <motion.div
+                className="flex items-center gap-3"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 0.2 }}
+              >
+                <span className="h-px w-7" style={{ backgroundColor: LEAF_GOLD }} />
+                <span
+                  className="text-[10px] uppercase tracking-[0.4em]"
+                  style={{ color: LEAF_GOLD }}
+                >
+                  Meet the maker
+                </span>
+              </motion.div>
+
               <motion.h2
                 className="leading-none tracking-tight"
                 style={{
@@ -419,6 +403,16 @@ export default function IntroLoader() {
                 transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 0.6 }}
               >
                 {"I build things that live where engineering meets art — websites, games, and 3D worlds. MapleNorth is my corner of the internet: part portfolio, part playground."}
+              </motion.p>
+
+              <motion.p
+                className="text-[11px] uppercase tracking-[0.3em]"
+                style={{ color: LEAF_GOLD }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 0.9, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 0.75 }}
+              >
+                {"Scroll on — the leaves will show you around"}
               </motion.p>
             </div>
           </div>

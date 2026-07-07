@@ -36,7 +36,7 @@ function WorkbenchCard({
   return (
     <Link
       href={`/work/${slug}`}
-      className={`group relative flex flex-col justify-between overflow-hidden border border-border bg-background-elevated p-8 transition-shadow duration-500 hover:shadow-[0_24px_60px_-30px_rgba(143,43,18,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:p-10 ${className}`}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background-elevated p-8 transition-shadow duration-500 hover:shadow-[0_24px_60px_-30px_rgba(143,43,18,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:p-10 ${className}`}
     >
       {/* Artwork fills the card; text sits on its cream field */}
       <Image
