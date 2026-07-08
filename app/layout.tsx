@@ -20,7 +20,7 @@ const body = Space_Grotesk({
 export const metadata: Metadata = {
   title: "maplenorth",
   description:
-    "Creative development showcase spanning game development, 3D, software development, and more.",
+    "Portfolio of a product designer and DevOps engineer — interface craft, 3D and art, and the infrastructure that ships it.",
 };
 
 export default function RootLayout({

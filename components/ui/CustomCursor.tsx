@@ -12,9 +12,11 @@ const ARROW_PATH =
   "M3 2 L9 26 L12 23 L14.5 29.5 L17.5 28.2 L15 22 L19.5 24 L18.3 19.2 L23.5 19.5 L19.8 14.8 L23.5 12 L17.8 11.2 L19 6.8 L13.8 8.6 Z";
 
 const ARROW_SIZE = 36;
-/* Pointer hotspot: where the arrow tip lands, in rendered pixels. */
-const TIP_X = (3 / 32) * ARROW_SIZE;
-const TIP_Y = (2 / 32) * ARROW_SIZE;
+/* Pointer hotspot: the visible arrow apex, in rendered pixels. The path
+   vertex is at viewBox (3, 2), but the 1.5-unit round-joined stroke bulges
+   the apex ~0.75 units outward along the tip bisector, to ~(2.56, 1.4). */
+const TIP_X = (2.56 / 32) * ARROW_SIZE;
+const TIP_Y = (1.4 / 32) * ARROW_SIZE;
 /* Hover state: gold-ringed circle with the leaf inside. */
 const CIRCLE_SIZE = 52;
 
@@ -36,6 +38,7 @@ export default function CustomCursor() {
      never waits on a render or an animation tick. */
   const cursorRef = useRef<HTMLDivElement>(null);
   const hasMoved = useRef(false);
+  const hoveringRef = useRef(false);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -57,7 +60,13 @@ export default function CustomCursor() {
     }
     function onMouseOver(e: MouseEvent) {
       const target = e.target as Element | null;
-      setHovering(!!target?.closest?.(INTERACTIVE_SELECTOR));
+      const next = !!target?.closest?.(INTERACTIVE_SELECTOR);
+      /* Only touch React state on an actual change — mouseover fires on
+         every element boundary while moving, and re-renders cost frames. */
+      if (next !== hoveringRef.current) {
+        hoveringRef.current = next;
+        setHovering(next);
+      }
     }
     function onPointerDown() {
       setPressed(true);
@@ -72,7 +81,12 @@ export default function CustomCursor() {
       setVisible(true);
     }
 
-    window.addEventListener("pointermove", onPointerMove);
+    /* pointerrawupdate (Chromium) delivers input before it's coalesced to
+       the frame rate, shaving a frame of cursor latency; elsewhere fall
+       back to pointermove. */
+    const moveEvent =
+      "onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove";
+    window.addEventListener(moveEvent, onPointerMove as EventListener);
     window.addEventListener("mouseover", onMouseOver);
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
@@ -81,7 +95,7 @@ export default function CustomCursor() {
 
     return () => {
       document.documentElement.classList.remove("has-custom-cursor");
-      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener(moveEvent, onPointerMove as EventListener);
       window.removeEventListener("mouseover", onMouseOver);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
@@ -117,7 +131,9 @@ export default function CustomCursor() {
         height={ARROW_SIZE}
         viewBox="0 0 32 32"
         className="absolute left-0 top-0"
-        style={{ transformOrigin: "9% 6%" }}
+        /* Scale about the apex so the press-shrink never moves the tip off
+           the hotspot. 8% / 4.4% ≈ (2.56, 1.4) of the 32-unit viewBox. */
+        style={{ transformOrigin: "8% 4.4%" }}
         animate={
           hovering
             ? { opacity: 0, scale: 0.55, filter: GLOW_OFF }
@@ -134,9 +150,6 @@ export default function CustomCursor() {
             <stop offset="0" stopColor="#e05a2b" />
             <stop offset="1" stopColor="#9c2e12" />
           </linearGradient>
-          <clipPath id="cursor-arrow-clip">
-            <path d={ARROW_PATH} />
-          </clipPath>
         </defs>
         <path
           d={ARROW_PATH}
@@ -145,25 +158,6 @@ export default function CustomCursor() {
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
-        {/* midrib + three branch veins, kept off the gold outline */}
-        <g clipPath="url(#cursor-arrow-clip)">
-          <path
-            d="M5 5.2 Q9 13.5 12.4 21.6"
-            stroke="#7e230d"
-            strokeWidth="0.9"
-            opacity="0.6"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M7 9.7 Q9.8 9.4 12.5 8.6 M8.8 13.5 Q13 13.2 17 12.6 M10.6 17.5 Q13.5 17.6 16.5 18.2"
-            stroke="#7e230d"
-            strokeWidth="0.75"
-            opacity="0.55"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </g>
       </motion.svg>
 
       {/* hover state: a translucent gold-ringed circle centered on the

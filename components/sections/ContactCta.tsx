@@ -14,8 +14,8 @@ export default function ContactCta() {
               </h2>
               <div className="flex max-w-xl flex-col items-start gap-6 lg:items-end lg:text-right">
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  I&apos;m open to freelance work and full-time roles across
-                  game development, 3D, and software development.
+                  I&apos;m open to freelance work and full-time roles in
+                  product design and DevOps.
                 </p>
                 <Button href="/contact">Get in touch</Button>
               </div>

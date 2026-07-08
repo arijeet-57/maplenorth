@@ -392,7 +392,7 @@ export default function IntroLoader() {
                 animate={{ opacity: 0.85, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 0.45 }}
               >
-                Software Engineer · Creative Developer
+                Product Designer · DevOps Engineer
               </motion.p>
 
               <motion.p
@@ -402,7 +402,7 @@ export default function IntroLoader() {
                 animate={{ opacity: 0.75, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1], delay: 0.6 }}
               >
-                {"I build things that live where engineering meets art — websites, games, and 3D worlds. MapleNorth is my corner of the internet: part portfolio, part playground."}
+                {"I design products end to end — interfaces, 3D, art — and run the infrastructure that ships them. MapleNorth is my corner of the internet: part portfolio, part playground."}
               </motion.p>
 
               <motion.p

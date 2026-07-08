@@ -23,9 +23,9 @@ const steps = [
   },
   {
     number: "04",
-    title: "Polish",
+    title: "Operate",
     description:
-      "The last 10% — feel, edge cases, the details that separate finished from functional.",
+      "Shipping isn't done — watch it run, measure what users feel, and keep it healthy.",
   },
 ];
 

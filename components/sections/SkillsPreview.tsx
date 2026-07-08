@@ -2,18 +2,26 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 
+/* Two disciplines, three columns: product design gets two — its core
+   practice and its 3D/art/motion craft — DevOps gets the third. */
 const skillGroups = [
   {
-    label: "Game Development",
-    items: ["Unity", "Godot", "C#", "Gameplay systems", "Level design"],
+    label: "Product Design",
+    items: [
+      "User research",
+      "Interaction design",
+      "Design systems",
+      "Prototyping",
+      "Figma",
+    ],
   },
   {
-    label: "3D & Creative Coding",
-    items: ["Three.js", "WebGL", "Blender", "Shaders", "Procedural generation"],
+    label: "3D, Art & Motion",
+    items: ["Blender", "Three.js", "Shaders", "Motion design", "Illustration"],
   },
   {
-    label: "Software Development",
-    items: ["TypeScript", "Next.js", "React", "PostgreSQL", "Node.js"],
+    label: "DevOps",
+    items: ["CI/CD", "Docker", "Kubernetes", "Terraform", "Observability"],
   },
 ];
 

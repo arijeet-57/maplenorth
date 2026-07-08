@@ -1,11 +1,11 @@
 # maplenorth — Project Development Plan
 
-A dark-themed portfolio and multi-discipline showcase, built around a single
-strong identity mark (a maple leaf) instead of generic SaaS visual language.
-The site spans several skill domains — game development, 3D/creative coding,
-software/web development, and engineering — rather than a single-track dev
-portfolio, so the work grid needs to read as one coherent body of work across
-disciplines, not four disconnected mini-sites.
+A dark-themed portfolio built around a single strong identity mark (a maple
+leaf) instead of generic SaaS visual language. The site positions its owner
+as a **product designer and DevOps engineer** — two lanes only. 3D, art, and
+motion work all live *inside* the product design practice (as its craft
+dimension), not as separate disciplines. The work grid needs to read as one
+coherent body of work across those two lanes, not disconnected mini-sites.
 
 ## 1. Brand & creative direction
 
@@ -36,12 +36,11 @@ disciplines, not four disconnected mini-sites.
 2. **Hero** — name, one-line positioning statement, leaf mark as the dominant visual (large, animated on load), primary CTA (View Work) + secondary (Contact/Resume).
 3. **About** — short bio, focused on "creative development" angle — what that means concretely (motion, interaction design, front-end craft), not a generic paragraph.
 4. **Skills / Toolkit** — grouped by discipline rather than one flat list:
-   - **Game Development** — engines/tools (e.g. Unity, Unreal, Godot), gameplay systems, tooling
-   - **3D & Creative Coding** — modeling/DCC tools (Blender, Maya), shaders, WebGL/Three.js, generative work
-   - **Software Development** — languages, frameworks, frontend/backend stack
-   - **Engineering** — systems, pipelines, architecture, infra, whatever "engineering" means concretely for you (embedded? tooling? build systems?)
+   - **Product Design** — research, interaction design, design systems, prototyping, Figma
+   - **3D, Art & Motion** — the craft dimension of the design practice: Blender, Three.js, shaders, motion design, illustration
+   - **DevOps** — CI/CD, containers/orchestration, IaC, observability
    Avoid the "3 identical icon cards" pattern — use a denser grid, tag-cloud styling, or per-discipline weight/emphasis differences instead.
-5. **Selected Work** — a filterable/categorized project grid spanning the disciplines above, each entry with: title, discipline tag(s), one-line outcome-focused description, tech tags, link, and a distinct visual treatment per project (not identical cards). Game/3D projects favor video clips or interactive/GIF previews over static screenshots where possible. A lightweight category filter (All / Game Dev / 3D / Development / Engineering) keeps the grid navigable as it grows instead of becoming a long undifferentiated list.
+5. **Selected Work** — a filterable/categorized project grid spanning both lanes, each entry with: title, discipline tag, one-line outcome-focused description, tech tags, link, and a distinct visual treatment per project (not identical cards). 3D/art pieces favor video clips or interactive/GIF previews over static screenshots where possible. A lightweight category filter (All / Product Design / DevOps) keeps the grid navigable as it grows.
 6. **Process / Approach** (optional but recommended for "creative development" positioning) — a short section on how you work (concept → prototype → build → polish), reinforces the craft narrative.
 7. **Contact / Footer** — direct contact method(s), social/GitHub/LinkedIn, small leaf mark reprise, copyright.
 

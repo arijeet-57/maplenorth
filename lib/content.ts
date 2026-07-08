@@ -3,9 +3,11 @@
 
 export const siteConfig = {
   name: "MapleNorth",
-  tagline: "Creative development across games, 3D, and the web.",
+  tagline: "Product design and DevOps, practiced as one craft.",
   description:
-    "A showcase of work spanning game development, 3D and creative coding, and software development.",
+    "Portfolio of a product designer and DevOps engineer — interface craft, 3D and art, and the infrastructure that ships it.",
+  /* Drop the real resume at public/resume.pdf, or point this elsewhere. */
+  resumeUrl: "/resume.pdf",
 };
 
 export const navLinks = [
@@ -20,12 +22,13 @@ export const socialLinks = [
   { label: "Email", href: "mailto:hello@maplenorth.dev" },
 ];
 
-export type DisciplineSlug = "game-dev" | "3d" | "development";
+/* Two lanes only. 3D, art, and motion work is part of the product design
+   practice, not a discipline of its own. */
+export type DisciplineSlug = "product-design" | "devops";
 
 export const disciplines: { slug: DisciplineSlug; label: string }[] = [
-  { slug: "game-dev", label: "Game Development" },
-  { slug: "3d", label: "3D & Creative Coding" },
-  { slug: "development", label: "Software Development" },
+  { slug: "product-design", label: "Product Design" },
+  { slug: "devops", label: "DevOps" },
 ];
 
 export type Project = {
@@ -43,76 +46,88 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "ember-drift",
-    title: "Ember Drift",
-    discipline: "game-dev",
+    slug: "north-ledger",
+    title: "North Ledger",
+    discipline: "product-design",
     year: 2025,
     summary:
-      "A momentum-based 2D platformer prototype built around a single traversal mechanic.",
+      "End-to-end product design for a shared household budgeting app — research, flows, and a shipped design system.",
     description:
-      "Ember Drift explores a single core mechanic — sustained momentum through chained dashes — pushed across a dozen handcrafted levels. Built solo in Unity with a custom physics layer on top of Rigidbody2D for predictable, tunable movement.",
-    tech: ["Unity", "C#", "Cinemachine"],
-    role: "Solo developer — design, code, level design",
+      "North Ledger started with interviews across a dozen households splitting expenses on uneven incomes. The design work covers the full arc: journey mapping, fairness-first splitting flows, a tokenized design system, and high-fidelity prototypes the build was implemented from.",
+    tech: ["Figma", "Design tokens", "Prototyping", "User research"],
+    role: "Product designer — research, flows, design system",
   },
   {
-    slug: "hollow-signal",
-    title: "Hollow Signal",
-    discipline: "game-dev",
-    year: 2024,
+    slug: "relay",
+    title: "Relay",
+    discipline: "devops",
+    year: 2025,
     summary:
-      "A short narrative horror game about triangulating a signal in the dark.",
+      "A CI/CD overhaul that cut median build times from 24 minutes to 6.",
     description:
-      "Built for a 72-hour game jam, Hollow Signal uses spatial audio and a limited flashlight cone as its only tools for tension. Focused on making 15 minutes of play feel considered rather than padded.",
-    tech: ["Godot", "GDScript"],
-    role: "Solo developer",
+      "Relay rebuilt a team's delivery pipeline end to end: migration to self-hosted runners, layered Docker build caching, and ephemeral preview environments spun up per pull request — so every branch gets a live URL and nothing merges unseen.",
+    tech: ["GitHub Actions", "Docker", "Terraform", "AWS"],
+    role: "DevOps engineer — pipeline design, infrastructure",
   },
   {
     slug: "canopy",
     title: "Canopy",
-    discipline: "3d",
+    discipline: "product-design",
     year: 2025,
     summary:
       "A generative low-poly forest renderer exploring procedural placement rules.",
     description:
-      "Canopy generates forest scenes from a small rule set — slope, moisture, and light exposure — rendered in real time with instanced meshes. Built to explore how far simple constraints can carry procedural believability.",
-    tech: ["Three.js", "WebGL", "TypeScript"],
-    role: "Solo developer",
+      "Canopy generates forest scenes from a small rule set — slope, moisture, and light exposure — rendered in real time with instanced meshes. A 3D craft piece from the design side of the practice: how far can simple constraints carry procedural believability?",
+    tech: ["Three.js", "WebGL", "Blender", "TypeScript"],
+    role: "Designer & developer — concept, art direction, build",
+  },
+  {
+    slug: "northwatch",
+    title: "Northwatch",
+    discipline: "devops",
+    year: 2024,
+    summary:
+      "An observability stack that cut alert noise by 80% with SLO-based paging.",
+    description:
+      "Northwatch replaced a wall of threshold alerts with service-level objectives and error budgets: Prometheus and Loki feeding Grafana dashboards designed around questions on-call actually asks. Paging dropped to the alerts that mean a user is hurting.",
+    tech: ["Prometheus", "Grafana", "Loki", "Kubernetes"],
+    role: "DevOps engineer — observability design, rollout",
+  },
+  {
+    slug: "groundwork",
+    title: "Groundwork",
+    discipline: "devops",
+    year: 2024,
+    summary:
+      "A reusable Terraform module library that made spinning up a new environment a one-line change.",
+    description:
+      "Groundwork factored a sprawl of copy-pasted infrastructure into versioned Terraform modules — networking, compute, data stores, IAM — with sane defaults and a thin per-environment config. New staging environments went from a two-day chore to a pull request.",
+    tech: ["Terraform", "AWS", "GitHub Actions"],
+    role: "DevOps engineer — module design, migration",
   },
   {
     slug: "material-study-01",
     title: "Material Study 01",
-    discipline: "3d",
+    discipline: "product-design",
     year: 2024,
     summary:
       "A shader study on subsurface scattering for translucent organic surfaces.",
     description:
-      "A focused study implementing a simplified subsurface scattering model in a custom GLSL shader, tested against leaf, wax, and skin reference material to validate the translucency falloff.",
+      "A focused study implementing a simplified subsurface scattering model in a custom GLSL shader, tested against leaf, wax, and skin reference material to validate the translucency falloff. Part of the 3D and material craft that feeds the product work.",
     tech: ["GLSL", "Blender", "Three.js"],
-    role: "Solo developer",
-  },
-  {
-    slug: "north-ledger",
-    title: "North Ledger",
-    discipline: "development",
-    year: 2025,
-    summary:
-      "A self-hosted expense tracker with shared household budgets.",
-    description:
-      "North Ledger is a full-stack app for splitting recurring household expenses fairly across contributors with uneven incomes, with a reconciliation view for month-end settling.",
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
-    role: "Solo developer — full stack",
+    role: "Designer — shading, art direction",
   },
   {
     slug: "fieldnote",
     title: "Fieldnote",
-    discipline: "development",
+    discipline: "product-design",
     year: 2024,
     summary:
-      "An offline-first note-taking PWA for fieldwork with unreliable connectivity.",
+      "Designing an offline-first field app where the interface can never assume a connection.",
     description:
-      "Fieldnote syncs opportunistically when a connection is available and otherwise works entirely offline, using a local-first CRDT sync layer so notes never conflict or get lost.",
-    tech: ["React", "IndexedDB", "Yjs"],
-    role: "Solo developer",
+      "Fieldnote is a note-taking app for fieldwork with unreliable connectivity. The design problem: every screen must be honest about sync state without nagging. Explicit offline affordances, optimistic UI with visible reconciliation, and zero blocking spinners.",
+    tech: ["Figma", "PWA patterns", "Interaction design"],
+    role: "Product designer — UX, interaction design",
   },
 ];
 

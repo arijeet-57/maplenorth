@@ -36,7 +36,7 @@ export default async function WorkPage({
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Spanning game development, 3D and creative coding, and software development."
+          description="Product design case studies — including the 3D and art craft — alongside DevOps and infrastructure work."
         />
 
         <nav

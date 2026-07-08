@@ -39,12 +39,12 @@ export default function Hero() {
           <Reveal>
             <span className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-primary">
               <span className="h-px w-10 bg-primary" aria-hidden="true" />
-              Creative development
+              Product design &times; DevOps
             </span>
           </Reveal>
           <Reveal delay={0.12}>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.1] text-foreground sm:text-5xl lg:text-6xl">
-              Games, 3D, and software — built with the same care.
+              I design the product — and run the systems that ship it.
             </h1>
           </Reveal>
         </div>

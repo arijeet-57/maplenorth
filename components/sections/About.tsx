@@ -10,15 +10,15 @@ export default function About() {
         <Reveal>
           <SectionHeading
             eyebrow="About"
-            title="One developer, four disciplines."
-            description="Most portfolios pick a lane. Mine doesn't, because the work doesn't either — a rendering bug in a game engine and a flaky CI pipeline get solved with the same instinct for finding the actual cause."
+            title="Designer up front, operator underneath."
+            description="Product design and DevOps look like opposite ends of the stack, but they're the same job: notice friction, remove it. The 3D and art work here isn't a side lane — it's what product design looks like when the craft gets pushed."
           />
         </Reveal>
 
         <Reveal delay={0.15} className="max-w-md">
           <p className="text-base leading-relaxed text-muted-foreground">
             Short bio placeholder — replace with a real paragraph covering
-            background, what &quot;creative development&quot; means in
+            background, how product design and DevOps ended up as one
             practice, and what you&apos;re looking for next.
           </p>
           <div className="mt-6">

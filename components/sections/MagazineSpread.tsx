@@ -25,24 +25,30 @@ const steps = [
   },
   {
     number: "04",
-    title: "Polish",
+    title: "Operate",
     description:
-      "The last 10% — feel, edge cases, the details that separate finished from functional.",
+      "Shipping isn't done — watch it run, measure what users feel, and keep it healthy.",
   },
 ];
 
 const toolkit = [
   {
-    label: "Game Development",
-    items: ["Unity", "Godot", "C#", "Gameplay systems", "Level design"],
+    label: "Product Design",
+    items: [
+      "User research",
+      "Interaction design",
+      "Design systems",
+      "Prototyping",
+      "Figma",
+    ],
   },
   {
-    label: "3D & Creative Coding",
-    items: ["Three.js", "WebGL", "Blender", "Shaders", "Procedural generation"],
+    label: "3D, Art & Motion",
+    items: ["Blender", "Three.js", "Shaders", "Motion design", "Illustration"],
   },
   {
-    label: "Software Development",
-    items: ["TypeScript", "Next.js", "React", "PostgreSQL", "Node.js"],
+    label: "DevOps",
+    items: ["CI/CD", "Docker", "Kubernetes", "Terraform", "Observability"],
   },
 ];
 
